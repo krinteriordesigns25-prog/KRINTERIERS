@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-// import emailjs from "@emailjs/browser";
 import "./ContactModal.css";
 
+// Paste your deployed Google Apps Script Web App URL
+const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwIhRhjvtrs_Z3_je7pfuPeEz9c5ZIl-aoCDj7nSrAIU-pOrcxtugASgp1kLXX_AU_tOQ/exec";
 const initialForm = {
   name: "",
   mobile: "",
@@ -38,6 +40,7 @@ export default function ContactModal({ isOpen, onClose }) {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     const handleEscape = (event) => {
@@ -68,47 +71,55 @@ export default function ContactModal({ isOpen, onClose }) {
   const handleClose = (event) => {
     event?.preventDefault();
     event?.stopPropagation();
+
     if (loading) return;
 
     onClose();
     setMessage("");
     setSuccess(false);
+    setForm(initialForm);
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (loading) return;
+
     setLoading(true);
     setMessage("");
     setSuccess(false);
 
-    // try {
-    //   await emailjs.send(
-    //     import.meta.env.VITE_EMAILJS_SERVICE_ID,
-    //     import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-    //     {
-    //       name: form.name.trim(),
-    //       mobile: form.mobile.trim(),
-    //       email: form.email.trim(),
-    //       property_size: form.propertySize,
-    //       start_time: form.startTime,
-    //       description: form.description.trim(),
-    //     },
-    //     {
-    //       publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-    //     },
-    //   );
+    try {
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          mobile: form.mobile.trim(),
+          email: form.email.trim(),
+          propertySize: form.propertySize,
+          startTime: form.startTime,
+          description: form.description.trim(),
+        }),
+      });
+      console.log("response", response);
+      // no-cors responses are opaque. Delivery cannot be confirmed here.
+      setSuccess(true);
+      setMessage(
+        "Thank you! Your enquiry has been submitted. Our team will contact you soon.",
+      );
 
-    //   setSuccess(true);
-    //   setMessage("Thank you! Your enquiry has been sent successfully.");
-    //   setForm(initialForm);
-    // } catch (error) {
-    //   console.error("Contact form error:", error);
+      setForm(initialForm);
+    } catch (error) {
+      console.error("Contact form error:", error);
 
-    //   setMessage("Unable to send your enquiry. Please try again.");
-    // } finally {
-    //   setLoading(false);
-    // }
+      setMessage("Unable to submit your enquiry. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -131,7 +142,7 @@ export default function ContactModal({ isOpen, onClose }) {
         <button
           type="button"
           className="contact-modal-close"
-          onClick={(event) => handleClose(event)}
+          onClick={handleClose}
           disabled={loading}
           aria-label="Close contact form"
         >
@@ -294,7 +305,7 @@ export default function ContactModal({ isOpen, onClose }) {
           <button
             type="button"
             className="contact-submit-btn"
-            onClick={(event) => handleClose(event)}
+            onClick={handleClose}
           >
             Close
           </button>
