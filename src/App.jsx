@@ -534,6 +534,7 @@ function Home({ onContactClick }) {
             apiProjects.length > 0
               ? apiProjects?.map((data) => {
                   const re = {
+                    ...data,
                     image: data?.coverImage,
                     title: data?.clientName,
                     subtitle: data?.location,
@@ -695,7 +696,7 @@ export default function App() {
 
     const interval = setInterval(() => {
       onContactClick();
-    }, 50000);
+    }, 180000);
 
     return () => clearInterval(interval);
   }, [showContact]);

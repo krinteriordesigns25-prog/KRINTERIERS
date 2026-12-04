@@ -12,7 +12,7 @@
 }
 
 .public-faq-hero>span {
-    color: #8a3333;
+    color: #022e10;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -62,7 +62,7 @@
 }
 
 .public-faq-question:hover {
-    color: #8a3333;
+    color: #022e10;
 }
 
 .public-faq-icon {
@@ -73,7 +73,7 @@
     place-items: center;
     /* border: 1px solid #e5dfd8; */
     border-radius: 50%;
-    color: #8a3333;
+    color: #022e10;
     font-size: 20px;
     transition: transform 0.2s ease;
     align-content: center;

@@ -29,7 +29,7 @@
 
 .site-navbar .brand-logo {
     display: block;
-    width: 100px;
+    width: 125px;
     height: 100px;
     object-fit: contain;
     border-radius: 0 0 22px 22px;
@@ -47,7 +47,7 @@
     padding: 10px 16px;
     overflow: visible;
 
-    background: rgba(255, 255, 255, 0.2);
+    background: #fff;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 16px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -152,7 +152,7 @@
 
 .site-navbar .submenu a:hover,
 .site-navbar .submenu a:focus-visible {
-    color: #8a3333;
+    color: #022e10;
     background: rgba(170, 141, 111, 0.12);
 }
 
@@ -272,7 +272,7 @@
 .site-navbar .more-submenu a:focus-visible {
     display: block;
 
-    color: #8a3333;
+    color: #022e10;
     background: rgba(170, 141, 111, 0.12);
 }
 
@@ -361,7 +361,7 @@
     }
 
     .site-navbar .brand-logo {
-        width: 75px;
+        width: 125px;
         height: 75px;
         object-fit: contain;
     }
@@ -442,7 +442,7 @@
 
     .site-navbar .nav-link:hover,
     .site-navbar .nav-link:focus-visible {
-        color: #8a3333;
+        color: #022e10;
     }
 
     .site-navbar .submenu-toggle {
@@ -525,7 +525,7 @@
     }
 
     .site-navbar .brand-logo {
-        width: 65px;
+        width: 110px;
         height: 65px;
     }
 

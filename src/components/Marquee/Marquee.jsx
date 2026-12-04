@@ -25,7 +25,7 @@ const benefits = [
     title: "Customized Interior Designs",
     description:
       "Tailored to your lifestyle, preferences, needs and space requirements.",
-    icon: "bi-pencil-ruler",
+    icon: "bi-rulers",
   },
   {
     title: "Premium Quality Materials",

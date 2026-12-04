@@ -4,6 +4,7 @@ import { content } from "../../assets/data/content";
 import "./Footer.css";
 import FloatingSocial from "../FloatingSocial/FloatingSocial";
 import FooterSocial from "./FooterSocial";
+import { service } from "../../data/siteData";
 // import { useServices } from "../hooks/useServices";
 // import { content } from "../data/content";
 const I = (id, ext = "jpg") =>
@@ -124,7 +125,7 @@ export default function Footer() {
         </div>
         <div>
           <small>Services</small>
-          {services.map((s) => (
+          {service.map((s) => (
             <Link key={s.id} to={`/services/${s.slug}`}>
               {s.title}
             </Link>

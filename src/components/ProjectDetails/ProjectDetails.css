@@ -35,7 +35,7 @@
 .project-intro {
     max-width: 1200px;
     margin: auto;
-    padding: 55px 7% 35px;
+    padding: 120px 7% 35px;
 }
 
 .project-intro-title {
@@ -385,7 +385,7 @@
     }
 
     .project-intro {
-        padding: 35px 6% 20px;
+        padding: 120px 6% 20px;
     }
 
     .project-intro-title {

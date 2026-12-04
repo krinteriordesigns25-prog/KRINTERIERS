@@ -13,7 +13,7 @@ export default function HorizontalGallery({
 }) {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
-
+  console.log("projects", projects);
   useEffect(() => {
     const element = sectionRef.current;
     if (!element) return;
@@ -64,7 +64,7 @@ export default function HorizontalGallery({
               text={title}
               as="h2"
               highlightWords={["Services"]}
-              highlightColor="#8a3333"
+              highlightColor="#022e10"
               className="hg-title"
               delay={0.12}
               stagger={0.06}

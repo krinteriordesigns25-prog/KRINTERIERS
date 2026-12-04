@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./Coverflow.css";
+import { Link } from "react-router-dom";
 
 export default function Coverflow({ items = [], autoplay = 3600 }) {
   const [active, setActive] = useState(0);
@@ -92,28 +93,31 @@ export default function Coverflow({ items = [], autoplay = 3600 }) {
                   : `brightness(${Math.max(0.68, 1 - distance * 0.12)})`,
               }}
             >
-              <div className="coverflow__media">
-                <img
-                  src={item.image || item.src}
-                  alt={item.title || ""}
-                  loading={distance <= 1 ? "eager" : "lazy"}
-                  draggable="false"
-                />
+              {console.log("item", item)}
+              <Link to={`/works/${item.slug}`} state={{ project: item }}>
+                <div className="coverflow__media">
+                  <img
+                    src={item.image || item.src}
+                    alt={item.title || ""}
+                    loading={distance <= 1 ? "eager" : "lazy"}
+                    draggable="false"
+                  />
 
-                <div className="coverflow__overlay" />
+                  <div className="coverflow__overlay" />
 
-                <div
-                  className={`coverflow__info ${isActive ? "is-current" : ""}`}
-                  key={`${index}-${active}`}
-                >
-                  {item.title && (
-                    <h3 className="coverflow__title">{item.title}</h3>
-                  )}
-                  {item.subtitle && (
-                    <span className="coverflow__sub">{item.subtitle}</span>
-                  )}
+                  <div
+                    className={`coverflow__info ${isActive ? "is-current" : ""}`}
+                    key={`${index}-${active}`}
+                  >
+                    {item.title && (
+                      <h3 className="coverflow__title">{item.title}</h3>
+                    )}
+                    {item.subtitle && (
+                      <span className="coverflow__sub">{item.subtitle}</span>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </Link>
             </button>
           );
         })}

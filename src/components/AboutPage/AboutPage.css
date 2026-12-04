@@ -2,7 +2,7 @@
 .ab {
   --ab-ink: #151515;
   --ab-muted: #6b6762;
-  --ab-accent: #8a3333;
+  --ab-accent: #022e10;
   /* burgundy accent */
   --ab-warm: #c1642c;
   /* orange highlight */
@@ -62,7 +62,7 @@
 .ab-btn:hover {
   background: var(--ab-accent);
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px #8a333340;
+  box-shadow: 0 14px 30px #022e1040;
   color: #fff;
 }
 

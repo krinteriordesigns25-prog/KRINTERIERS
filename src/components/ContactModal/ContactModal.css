@@ -1,255 +1,645 @@
+/* ===== MODAL OVERLAY ===== */
+
 .contact-modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 99999;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     padding: 20px;
-    background: rgb(20 18 16 / 65%);
+    background: rgba(0, 0, 0, 0.48);
     backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     overflow-y: auto;
 }
 
+/* ===== MAIN MODAL ===== */
+
 .contact-modal {
     position: relative;
-    width: min(680px, 100%);
+    width: 100%;
+    max-width: 550px;
     max-height: calc(100vh - 40px);
-    overflow-y: auto;
-    padding: 34px;
-    border: 1px solid #eae4dc;
-    border-radius: 12px;
+    overflow-y: scroll;
     background: #fff;
-    color: #292522;
-    box-shadow: 0 25px 80px rgb(0 0 0 / 20%);
-    animation: contactModalIn 0.25s ease both;
+    border-radius: 20px;
+    padding: 2px 42px 42px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
+    animation: contactModalIn 0.35s ease;
+    color: #101d18;
 }
 
 @keyframes contactModalIn {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(25px) scale(0.98);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
+
+/* ===== CLOSE BUTTON ===== */
 
 .contact-modal-close {
     position: absolute;
     top: 15px;
-    right: 16px;
-    display: grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
+    right: 20px;
     border: none;
-    border-radius: 50%;
-    background: #fff;
-    color: #514943;
-    font-size: 25px;
+    background: transparent;
+    color: #080808;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1;
     cursor: pointer;
+    padding: 0;
+    z-index: 2;
 }
 
+.contact-modal-close:hover {
+    color: #006039;
+}
+
+.contact-modal-close:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* ===== BRAND LOGO ===== */
+
+.contact-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* gap: 12px; */
+    /* margin: 0 auto; */
+    color: #00643d;
+}
+
+.brand-icon {
+    width: 125px;
+    /* height: 85px; */
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #092c1d;
+    white-space: nowrap;
+}
+
+.brand-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 2px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #092c1d;
+}
+
+.brand-subtitle span {
+    width: 32px;
+    height: 2px;
+    background: #092c1d;
+}
+
+/* ===== HEADING ===== */
+
 .contact-modal-heading {
-    padding-right: 28px;
+    text-align: center;
     margin-bottom: 25px;
 }
 
-.contact-modal-heading>span {
-    color: #8a3333;
-    font-size: 10px;
+.contact-modal-heading h2 {
+    margin: 0;
+    color: #064629;
+    font-size: 20px;
+    line-height: 1.2;
     font-weight: 700;
-    letter-spacing: 2px;
 }
 
-.contact-modal-heading h2 {
-    margin: 12px 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(27px, 4vw, 36px);
-    font-weight: 400;
-    line-height: 1.2;
+.heading-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 12px auto 13px;
+}
+
+.heading-divider span {
+    width: 120px;
+    height: 3px;
+    background: #b68b42;
+}
+
+.heading-divider i {
+    width: 13px;
+    height: 13px;
+    border: 3px solid #b68b42;
 }
 
 .contact-modal-heading p {
-    margin: 0;
-    color: #79716a;
-    font-size: 13px;
-    line-height: 1.8;
+    max-width: 570px;
+    margin: 0 auto;
+    color: #222;
+    font-size: 16px;
+    line-height: 1.2;
 }
 
-.contact-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px 15px;
+/* ===== BENEFIT BADGES ===== */
+
+.contact-benefits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 22px;
+}
+
+.benefit-item {
+    flex: 1;
+    /* min-height: 45px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #f7f0e9;
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.benefit-icon {
+    color: #00643d;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* ===== FORM ===== */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 25px;
 }
 
 .contact-field {
     display: flex;
-    min-width: 0;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
 }
 
-.contact-field-full {
-    grid-column: 1 / -1;
-}
-
-.contact-field>label,
+.contact-field label,
 .contact-property legend {
-    color: #39332f;
+    color: #10251d;
+    line-height: 1.3;
+    font-size: 14px;
+}
+
+.contact-field label span,
+.contact-property legend span {
+    color: #dc2525;
+}
+
+.contact-input-wrapper,
+.contact-phone-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 25px;
+    border: 1px solid #bdbdbd;
+    border-radius: 12px;
+    background: #f8f8f8;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-input-wrapper:focus-within,
+.contact-phone-wrapper:focus-within {
+    border-color: #00643d;
+    box-shadow: 0 0 0 3px rgba(0, 100, 61, 0.09);
+}
+
+.contact-input-wrapper svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-left: 23px;
+    stroke: #111;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-input-wrapper input,
+.contact-phone-wrapper input {
+    width: 100%;
+    height: 40px;
+    min-width: 0;
+    padding: 0 15px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111;
+    font-size: 12px;
+}
+
+.contact-input-wrapper input::placeholder,
+.contact-phone-wrapper input::placeholder {
+    color: #666;
+    opacity: 1;
+}
+
+/* ===== PHONE COUNTRY CODE ===== */
+
+.contact-country {
+    min-width: 45px;
+    display: flex;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 9px;
+    border-right: 1px solid #bdbdbd;
+    color: #111;
     font-size: 12px;
     font-weight: 600;
 }
 
-.contact-field input:not([type="radio"]),
-.contact-field select,
-.contact-field textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #e2ddd7;
-    border-radius: 5px;
-    outline: none;
-    background: #fff;
-    color: #292522;
-    font: inherit;
-    font-size: 13px;
+.india-flag {
+    font-size: 16px;
+    line-height: 1;
 }
 
-.contact-field input:focus,
-.contact-field select:focus,
-.contact-field textarea:focus {
-    border-color: #f3f0ea;
-    box-shadow: 0 0 0 3px rgb(132 47 53 / 8%);
+.contact-phone-wrapper input {
+    padding-left: 28px;
 }
 
-.contact-field textarea {
-    resize: vertical;
-    line-height: 1.7;
-}
+/* ===== PROPERTY RADIO OPTIONS ===== */
+
+
+/* ===== PROPERTY RADIO OPTIONS ===== */
 
 .contact-property {
+    border: none;
     padding: 0;
-    border: 0;
     margin: 0;
+    min-width: 0;
 }
 
 .contact-property legend {
-    margin-bottom: 12px;
+    padding: 0;
+    margin-bottom: 18px;
 }
 
 .contact-radio-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
 }
+
+/* Individual Option */
 
 .contact-radio-option {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 9px 11px;
-    border: 1px solid #e4ded8;
-    border-radius: 5px;
-    color: #544d46;
+    justify-content: center;
+    gap: 10px;
+    min-height: 25px;
+    padding: 8px 17px;
+    border: 1px solid #00643d;
+    border-radius: 9px;
+    background: #fff;
     cursor: pointer;
-    font-size: 12px;
+    color: #35506b;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: all 0.25s ease;
 }
 
-.contact-radio-option:has(input:checked) {
-    border-color: #f3f0ea;
-    background: #fbf3f2;
-    color: #000;
-}
+/* Hide Default Radio */
 
 .contact-radio-option input {
-    margin: 0;
-    accent-color: #f3f0ea;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
 }
+
+/* Custom Radio Circle */
+
+.custom-radio {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 2px solid #888;
+    border-radius: 50%;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+/* Selected Option */
+
+.contact-radio-option.selected {
+    background: #1f774f;
+    border-color: #1f774f;
+    color: #fff;
+}
+
+/* Selected Radio Border */
+
+.contact-radio-option input:checked+.custom-radio {
+    border-color: #444;
+}
+
+/* Selected Radio Inner Circle */
+
+.contact-radio-option input:checked+.custom-radio::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 0px;
+    left: 0px;
+    border-radius: 50%;
+    background: #444;
+}
+
+/* Hover Effect */
+
+.contact-radio-option:hover {
+    background: #1f774f;
+    border-color: #1f774f;
+    color: #fff;
+}
+
+/* Keyboard Accessibility */
+
+.contact-radio-option input:focus-visible+.custom-radio {
+    outline: 3px solid rgba(0, 100, 61, 0.2);
+    outline-offset: 3px;
+}
+
+/* ===== SUBMIT BUTTON ===== */
 
 .contact-submit-btn {
-    display: flex;
     width: 100%;
-    align-items: center;
+    /* min-height: 77px; */
+    margin-top: 10px;
+    /* padding: 12px 20px; */
+    display: flex;
     justify-content: center;
-    gap: 12px;
-    padding: 15px 20px;
-    border: 0;
-    border-radius: 5px;
-    margin-top: 22px;
-    background: #f3f0ea;
-    color: #000;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    align-items: center;
+    gap: 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #00542e, #006d3c);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
     cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
 }
 
-.contact-submit-btn:hover {
-    background: rgb(176, 154, 156);
+.contact-submit-btn:hover:not(:disabled) {
+    background: linear-gradient(100deg, #004326, #005a31);
+    transform: translateY(-2px);
 }
 
 .contact-submit-btn:disabled {
-    cursor: wait;
     opacity: 0.7;
+    cursor: not-allowed;
 }
 
-.contact-form-note {
-    margin: 12px 0 0;
-    color: #8a827a;
-    font-size: 11px;
-    line-height: 1.6;
-    text-align: center;
+.estimate-icon {
+    font-size: 24px;
+    line-height: 1;
 }
+
+.estimate-divider {
+    height: 40px;
+    width: 2px;
+    background: #fff;
+}
+
+/* ===== SUCCESS / ERROR MESSAGE ===== */
 
 .contact-form-message {
-    padding: 13px 15px;
-    border-radius: 5px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.6;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .contact-form-message.is-success {
-    border: 1px solid #b7e2c7;
-    background: #effaf2;
-    color: #246a46;
+    color: #075c36;
+    background: #e8f7ee;
 }
 
 .contact-form-message.is-error {
-    border: 1px solid #efc6c6;
-    background: #fff2f2;
-    color: #a3212b;
+    color: #a32121;
+    background: #fff0f0;
 }
 
-@media (max-width: 600px) {
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+    .contact-modal {
+        max-width: 600px;
+        padding: 30px 25px;
+        border-radius: 25px;
+    }
+
+
+
+    .brand-text h1 {
+        font-size: 29px;
+    }
+
+    .brand-subtitle {
+        font-size: 13px;
+        letter-spacing: 6px;
+    }
+
+    .benefit-item {
+        font-size: 11px;
+        gap: 5px;
+        /* padding: 8px 5px; */
+    }
+
+    .benefit-icon {
+        font-size: 14px;
+    }
+
+    .contact-modal-heading p {
+        font-size: 16px;
+    }
+
+    /* .contact-submit-btn {
+        min-height: 65px;
+        font-size: 22px;
+    } */
+}
+
+@media (max-width: 480px) {
     .contact-modal-overlay {
         padding: 12px;
+        align-items: center;
     }
 
     .contact-modal {
-        max-height: calc(100dvh - 24px);
-        padding: 25px 19px;
+        max-height: calc(100vh - 24px);
+        padding: 30px 17px 25px;
+        border-radius: 21px;
     }
 
-    .contact-form-grid {
-        grid-template-columns: 1fr;
+    .contact-modal-close {
+        top: 10px;
+        right: 13px;
+        font-size: 30px;
     }
 
-    .contact-field-full {
-        grid-column: auto;
+    .contact-brand {
+        /* gap: 5px; */
+        /* margin-bottom: 18px; */
     }
+
+
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .brand-subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+        gap: 5px;
+    }
+
+    .brand-subtitle span {
+        width: 19px;
+    }
+
+    .contact-modal-heading h2 {
+        font-size: 20px;
+    }
+
+    .heading-divider span {
+        width: 75px;
+    }
+
+    .contact-modal-heading p {
+        font-size: 14px;
+    }
+
+    .contact-benefits {
+        gap: 5px;
+    }
+
+    .benefit-item {
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        font-size: 9px;
+        white-space: normal;
+        /* min-height: 65px; */
+        /* padding: 6px 3px; */
+    }
+
+    .benefit-icon {
+        font-size: 14px;
+    }
+
+
+
+    .contact-input-wrapper,
+    .contact-phone-wrapper {
+        min-height: 49px;
+    }
+
+    .contact-input-wrapper input,
+    .contact-phone-wrapper input {
+        /* font-size: 14px; */
+        padding-left: 10px;
+    }
+
+    .contact-input-wrapper svg {
+        width: 20px;
+        height: 20px;
+        margin-left: 13px;
+    }
+
+    .contact-country {
+        min-width: 88px;
+        font-size: 14px;
+    }
+
+    .india-flag {
+        /* font-size: 23px; */
+    }
+
+
+    /* Property Size - Mobile */
 
     .contact-radio-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0;
+    }
+
+    .contact-radio-option {
+        min-height: 48px;
+        padding: 9px 12px;
         gap: 8px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+
+
+    .contact-radio-option input:checked+.custom-radio::after {
+        width: 9px;
+        height: 9px;
+        top: 0px;
+        left: 0px;
+    }
+
+
+    .contact-submit-btn {
+        /* min-height: 58px; */
+        /* margin-top: 20px; */
+        gap: 12px;
+        /* padding: 10px; */
+        /* font-size: 17px; */
+    }
+
+
+
+    .estimate-divider {
+        height: 30px;
     }
 }
-
-/* @media (prefers-reduced-motion: reduce) {
-    .contact-modal {
-        animation: none;
-    }
-} */

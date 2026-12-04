@@ -4,7 +4,7 @@
 .tl {
   --tl-ink: #1c1c1c;
   --tl-muted: #6b6762;
-  --tl-accent: #8a3333;
+  --tl-accent: #022E10;
   --tl-line: #dcdad7;
   --tl-bg: #f7f6f4;
   --tl-top: 110px;
@@ -188,11 +188,14 @@
 }
 
 .tl-points li {
-  padding: 6px 14px;
+  padding: 0px 14px;
   border-radius: 999px;
   background: #ecebe8;
   font-size: 13px;
   font-weight: 500;
+  display: flex;
+  text-align: center;
+  align-items: center;
 }
 
 /* ---------- right: sticky picture (desktop) ---------- */
@@ -270,11 +273,11 @@
 
 @keyframes tlPulse {
   0% {
-    box-shadow: 0 0 0 0 #8a333355;
+    box-shadow: 0 0 0 0 #022E1055;
   }
 
   100% {
-    box-shadow: 0 0 0 14px #8a333300;
+    box-shadow: 0 0 0 14px #022E1000;
   }
 }
 

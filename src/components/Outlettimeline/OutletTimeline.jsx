@@ -46,13 +46,116 @@ const DEFAULT_STEPS = [
     alt: "Finished interior ready to move in",
   },
 ];
-
+const DEFAULT_STEP = [
+  {
+    title: "Automatic Edge Banding Machine",
+    text: "Applies edge bands to plywood and MDF boards, delivering a seamless, durable and premium finish.",
+    points: [
+      {
+        text: "Neat & Durable Edges",
+        icon: "bi-layers",
+      },
+      {
+        text: "Consistent Finish",
+        icon: "bi-crosshair",
+      },
+      {
+        text: "High Production Accuracy",
+        icon: "bi-speedometer2",
+      },
+    ],
+    image:
+      "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/AutomaticEdge.png",
+  },
+  {
+    title: "CNC Multi-Boring Machine",
+    text: "Designed for precise and efficient drilling operations, this machine creates accurate holes for cabinet assembly, hinges and modular furniture hardware.",
+    points: [
+      {
+        text: "Precision Drilling",
+        icon: "bi-tools",
+      },
+      {
+        text: "Accurate Hole Positioning",
+        icon: "bi-crosshair",
+      },
+      {
+        text: "Faster Production",
+        icon: "bi-stopwatch",
+      },
+    ],
+    image:
+      "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/CNCMulti-BoringMachine.png",
+  },
+  {
+    title: "Hydraulic Hot Press Machine",
+    text: "Uses controlled heat and hydraulic pressure to bond laminate sheets with plywood and other board materials. It ensures strong adhesion, smooth surfaces and a uniform finish.",
+    points: [
+      {
+        text: "Strong Laminate Bonding",
+        icon: "bi-layers",
+      },
+      {
+        text: "Uniform Surface Finish",
+        icon: "bi-stars",
+      },
+      {
+        text: "Consistent Pressure",
+        icon: "bi-speedometer2",
+      },
+    ],
+    image:
+      "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/HydraulicHotPressMachine.png",
+  },
+  {
+    title: "Sliding Table Panel Saw",
+    text: "Designed for accurate cutting of plywood, MDF and laminate boards into required dimensions. Its sliding table mechanism supports smooth material handling and precise panel sizing.",
+    points: [
+      {
+        text: "Precision Panel Cutting",
+        icon: "bi-gear",
+      },
+      {
+        text: "Smooth Board Handling",
+        icon: "bi-layers",
+      },
+      {
+        text: "Accurate Dimensions",
+        icon: "bi-rulers",
+      },
+    ],
+    image:
+      "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/SlidingTablePanelSaw.png",
+  },
+  {
+    title: "CNC Router Machine",
+    text: "Uses computer-controlled cutting technology to create precise shapes, grooves, patterns and customised designs on board materials. It supports detailed work with consistent accuracy.",
+    points: [
+      {
+        text: "Computer-Controlled Cutting",
+        icon: "bi-cpu",
+      },
+      {
+        text: "Customised Designs",
+        icon: "bi-layers",
+      },
+      {
+        text: "Detailed Surface Routing",
+        icon: "bi-bounding-box",
+      },
+    ],
+    image:
+      "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/CNCRouterMachine.png",
+  },
+];
 const pad = (n) => String(n).padStart(2, "0");
 
 export default function OutletTimeline({
-  eyebrow = "OUR OUTLET JOURNEY",
-  title = "From a small workshop to your favourite showroom",
-  steps = DEFAULT_STEPS,
+  // description:    "A modern, well-equipped facility that ensures accurate, durable and high-quality interior production, from material preparation to final finishing.",
+
+  eyebrow = "OUR IN-HOUSE MANUFACTURING",
+  title = "Where Ideas Take Shape, Precision Builds Quality",
+  steps = DEFAULT_STEP,
   id,
 }) {
   const headingId = useId();
@@ -145,7 +248,7 @@ export default function OutletTimeline({
             <ol className="tl-list">
               {steps.map((s, i) => (
                 <li
-                  key={s.year + s.title}
+                  key={i + s.title}
                   ref={(el) => (stepRefs.current[i] = el)}
                   data-index={i}
                   className={`tl-step ${i === active ? "is-active" : ""} ${i < active ? "is-past" : ""} ${seen[i] ? "is-in" : ""}`}
@@ -158,18 +261,41 @@ export default function OutletTimeline({
                       aria-label={`Go to ${s.year}`}
                       onClick={() => goTo(i)}
                     />
-                    <span className="tl-year">{s.year}</span>
+                    <span className="tl-year">
+                      <b>{pad(active + 1)}</b> / {pad(steps.length)}
+                    </span>
                     <SplitText text={s.title} className="h2" />
 
                     {/* <h3>{s.title}</h3>| */}
                     <p>{s.text}</p>
                     {s.points?.length > 0 && (
                       <ul className="tl-points">
-                        {s.points.map((p) => (
-                          <li key={p}>{p}</li>
+                        {s.points.map((p, index) => (
+                          <li key={index}>
+                            <i
+                              style={{ fontSize: 20, padding: "0 10px" }}
+                              className={`bi ${p.icon}`}
+                              aria-hidden="true"
+                            />
+                            {p.text}
+                          </li>
                         ))}
                       </ul>
                     )}
+                    {/* {s.points?.length > 0 && (
+                      <ul className="tl-points">
+                        {s.points.map((p) => (
+                          <li key={p}>
+                            <i
+                              style={{ fontSize: 20, padding: 10 }}
+                              className={`bi bi-building`}
+                              aria-hidden="true"
+                            />
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    )} */}
                     {/* phones and tablets: the picture sits below the text */}
                     <figure className="tl-step-img">
                       <img

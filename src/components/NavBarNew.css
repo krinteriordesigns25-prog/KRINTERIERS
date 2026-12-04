@@ -64,7 +64,7 @@
 
 /* Hover */
 .site-navbar .nav-item:not(.more-menu):has(> .submenu)>.submenu>a:hover {
-    color: #8a3333;
+    color: #022e10;
     background: transparent;
 }
 
@@ -190,7 +190,7 @@
 }
 
 .site-navbar .more-main-link:hover {
-    color: #8a3333;
+    color: #022e10;
 }
 
 .site-navbar .more-side-arrow {
@@ -228,7 +228,7 @@
 }
 
 .site-navbar .more-submenu a:hover {
-    color: #8a3333;
+    color: #022e10;
     background: transparent;
 }
 

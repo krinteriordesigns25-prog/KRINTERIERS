@@ -52,7 +52,7 @@
 }
 
 .coverflow__card:focus-visible {
-  outline: 3px solid #8a3333;
+  outline: 3px solid #022e10;
   outline-offset: 5px;
 }
 
@@ -211,7 +211,7 @@
 }
 
 .coverflow__nav:hover {
-  background: #8a3333;
+  background: #022e10;
   color: #fff;
   box-shadow: 0 12px 28px rgb(138 51 51 / 25%);
 }
@@ -255,7 +255,7 @@
 
 .coverflow__dot.is-active {
   width: 28px;
-  background: #8a3333;
+  background: #022e10;
 }
 
 /* Tablet */

@@ -28,12 +28,12 @@
 }
 
 .why-marquee-card:hover .why-marquee-icon i {
-    /* background: #8a3333; */
+    /* background: #022E10; */
     color: #FFF;
 }
 
 .why-marquee-card:hover .why-marquee-icon {
-    background: #8a3333;
+    background: #022E10;
     /* color: #FFF; */
 }
 

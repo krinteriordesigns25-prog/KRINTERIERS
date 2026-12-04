@@ -4,7 +4,7 @@
   --bp-surface: #e9e4da;
   --bp-text: #1d1c1a;
   --bp-muted: #6f685e;
-  --bp-accent: #8a3333;
+  --bp-accent: #022e10;
   --bp-accent-dark: #682626;
   --bp-line: rgba(29, 28, 26, .14);
   --bp-speed: 1s;
@@ -46,7 +46,7 @@
 .bp-btn:hover {
   background: var(--bp-accent-dark);
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px #8a333333;
+  box-shadow: 0 14px 30px #022e1033;
   color: #fff;
 }
 

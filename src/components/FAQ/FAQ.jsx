@@ -3,27 +3,35 @@ import "./FAQ.css";
 
 const DEFAULT_ITEMS = [
   {
-    question: "What types of furniture do you offer?",
+    question: "What services do you provide for residential interiors?",
     answer:
-      "We create thoughtfully designed seating, tables, and bedroom pieces for modern interiors.",
+      "We provide complete interior solutions, including space planning, modular kitchens, wardrobes, TV units, pooja units, false ceilings, lighting and customized furniture.",
   },
   {
-    question: "Can I order furniture online?",
+    question:
+      "Can I customize the designs according to my preferences and budget?",
     answer:
-      "Yes. Send an enquiry and our team will confirm availability and delivery.",
+      "Yes. Our designs are tailored to your lifestyle, functional requirements, preferred style and budget. We discuss suitable materials and finishes before finalizing the proposal.",
   },
   {
-    question: "Do you offer different materials and finishes?",
-    answer: "Yes, most pieces come in several woods, fabrics, and finishes.",
-  },
-  {
-    question: "How long does delivery take?",
+    question: "Do you provide 3D designs before starting the work?",
     answer:
-      "Most orders arrive within two to four weeks, depending on the piece.",
+      "Yes. We prepare design visualizations to help you understand the proposed layout, colours, materials and overall appearance before execution.",
   },
   {
-    question: "Can I request fabric or material samples?",
-    answer: "Yes. Tell us what you are considering and we will send samples.",
+    question: "How do you calculate the quotation for an interior project?",
+    answer:
+      "The quotation is based on the project scope, measurements, design details, selected materials, finishes, hardware and accessories. Sharing a floor plan helps us prepare an initial estimate.",
+  },
+  {
+    question: "How long does it take to complete an interior project?",
+    answer:
+      "The timeline depends on the size of the space, scope of work, design approvals, material selection and site conditions. A project schedule is discussed after understanding the requirements.",
+  },
+  {
+    question: "Do you handle manufacturing, installation and final handover?",
+    answer:
+      "Yes. We coordinate the required production, delivery and on-site installation activities, followed by quality checks and project handover as per the agreed scope.",
   },
 ];
 

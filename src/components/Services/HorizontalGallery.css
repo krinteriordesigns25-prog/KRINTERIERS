@@ -1,7 +1,7 @@
 .hg {
   --hg-w: clamp(224px, 24vw, 330px);
   --hg-ink: #1c1c1c;
-  --hg-accent: #8a3333;
+  --hg-accent: #022e10;
   --hg-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;

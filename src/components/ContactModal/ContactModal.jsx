@@ -1,34 +1,20 @@
 import React, { useEffect, useState } from "react";
 import "./ContactModal.css";
+import logo from "../../assets/LOGOKR.svg";
 
-// Paste your deployed Google Apps Script Web App URL
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwIhRhjvtrs_Z3_je7pfuPeEz9c5ZIl-aoCDj7nSrAIU-pOrcxtugASgp1kLXX_AU_tOQ/exec";
+
+// "https://script.google.com/macros/s/AKfycbwIhRhjvtrs_Z3_je7pfuPeEz9c5ZIl-aoCDj7nSrAIU-pOrcxtugASgp1kLXX_AU_tOQ/exec";
+
 const initialForm = {
   name: "",
   mobile: "",
-  email: "",
-  description: "",
-  propertySize: "",
-  startTime: "",
+  location: "",
+  propertySize: "Other",
 };
 
-const propertySizes = [
-  "2 BHK",
-  "3 BHK",
-  "4 BHK",
-  "5+ BHK/Villa/Penthouse",
-  "Other",
-];
-
-const startOptions = [
-  "Immediately",
-  "Within 15 days",
-  "Within 1 month",
-  "Within 2–3 months",
-  "More than 3 months",
-  "Just exploring",
-];
+const propertySizes = ["2 BHK", "3 BHK", "4 BHK", "5+ BHK/Villa", "Other"];
 
 export default function ContactModal({ isOpen, onClose }) {
   const [form, setForm] = useState(initialForm);
@@ -40,12 +26,11 @@ export default function ContactModal({ isOpen, onClose }) {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
 
     const handleEscape = (event) => {
       if (event.key === "Escape" && !loading) {
-        onClose();
+        handleClose();
       }
     };
 
@@ -55,7 +40,7 @@ export default function ContactModal({ isOpen, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen, loading, onClose]);
+  }, [isOpen, loading]);
 
   if (!isOpen) return null;
 
@@ -68,10 +53,7 @@ export default function ContactModal({ isOpen, onClose }) {
     }));
   };
 
-  const handleClose = (event) => {
-    event?.preventDefault();
-    event?.stopPropagation();
-
+  const handleClose = () => {
     if (loading) return;
 
     onClose();
@@ -90,7 +72,7 @@ export default function ContactModal({ isOpen, onClose }) {
     setSuccess(false);
 
     try {
-      const response = await fetch(SCRIPT_URL, {
+      await fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {
@@ -99,18 +81,14 @@ export default function ContactModal({ isOpen, onClose }) {
         body: JSON.stringify({
           name: form.name.trim(),
           mobile: form.mobile.trim(),
-          email: form.email.trim(),
+          location: form.location.trim(),
           propertySize: form.propertySize,
-          startTime: form.startTime,
-          description: form.description.trim(),
         }),
       });
-      console.log("response", response);
-      // no-cors responses are opaque. Delivery cannot be confirmed here.
+
+      // no-cors cannot confirm server-side delivery.
       setSuccess(true);
-      setMessage(
-        "Thank you! Your enquiry has been submitted. Our team will contact you soon.",
-      );
+      setMessage("Thank you! Our design team will contact you soon.");
 
       setForm(initialForm);
     } catch (error) {
@@ -127,9 +105,7 @@ export default function ContactModal({ isOpen, onClose }) {
       className="contact-modal-overlay"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
-          event.preventDefault();
-          event.stopPropagation();
-          handleClose(event);
+          handleClose();
         }
       }}
     >
@@ -139,6 +115,7 @@ export default function ContactModal({ isOpen, onClose }) {
         aria-modal="true"
         aria-labelledby="contact-modal-title"
       >
+        {/* Close Button */}
         <button
           type="button"
           className="contact-modal-close"
@@ -146,20 +123,86 @@ export default function ContactModal({ isOpen, onClose }) {
           disabled={loading}
           aria-label="Close contact form"
         >
-          X
+          ×
         </button>
 
-        <div className="contact-modal-heading">
-          <span>LET'S CREATE YOUR SPACE</span>
+        {/* Logo */}
+        <div className="contact-brand">
+          <img src={logo} alt="KR" className="brand-icon" />
 
-          <h2 id="contact-modal-title">Tell us about your project</h2>
+          {/* <svg
+            className="brand-icon"
+            viewBox="0 0 120 90"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 40 L59 5 L108 40"
+              stroke="currentColor"
+              strokeWidth="10"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M23 37 L23 82 L107 82"
+              stroke="currentColor"
+              strokeWidth="10"
+            />
+            <path d="M48 22 L82 53" stroke="currentColor" strokeWidth="10" />
+            <path
+              d="M45 52 H55 V63 H45 Z M65 52 H75 V63 H65 Z"
+              fill="currentColor"
+            />
+            <path
+              d="M45 69 H55 V79 H45 Z M65 69 H75 V79 H65 Z"
+              fill="currentColor"
+            />
+          </svg>
+
+          <div className="brand-text">
+            <h1>KR INTERIOR</h1>
+            <div className="brand-subtitle">
+              <span></span>
+              DESIGNS
+              <span></span>
+            </div>
+          </div> */}
+        </div>
+
+        {/* Heading */}
+        <div className="contact-modal-heading">
+          <h2 id="contact-modal-title">Plan Your Dream Interiors with Us</h2>
+
+          <div className="heading-divider">
+            <span></span>
+            <i></i>
+            <span></span>
+          </div>
 
           <p>
-            Share your requirements and our interior design team will get in
-            touch with you.
+            Tell us about your space, and our design team will get in touch with
+            a customised quote and the next steps.
           </p>
         </div>
 
+        {/* Benefits */}
+        <div className="contact-benefits">
+          <div className="benefit-item">
+            <span className="benefit-icon">✎</span>
+            <span>Personalised Designs</span>
+          </div>
+
+          <div className="benefit-item">
+            <span className="benefit-icon">▥</span>
+            <span>In-house Production</span>
+          </div>
+
+          <div className="benefit-item">
+            <span className="benefit-icon">♧</span>
+            <span>Reliable Execution</span>
+          </div>
+        </div>
+
+        {/* Message */}
         {message && (
           <div
             className={`contact-form-message ${
@@ -173,24 +216,44 @@ export default function ContactModal({ isOpen, onClose }) {
 
         {!success && (
           <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="contact-form-grid">
-              <div className="contact-field">
-                <label htmlFor="contact-name">Name *</label>
+            {/* Full Name */}
+            <div className="contact-field">
+              <label htmlFor="contact-name">
+                FULL NAME <span>*</span>
+              </label>
+
+              <div className="contact-input-wrapper">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21 C4 15 8 13 12 13 S20 15 20 21" />
+                </svg>
 
                 <input
                   id="contact-name"
                   name="name"
+                  type="text"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
                   autoComplete="name"
                   maxLength={120}
                   required
                 />
               </div>
+            </div>
 
-              <div className="contact-field">
-                <label htmlFor="contact-mobile">Mobile number *</label>
+            {/* Phone Number */}
+            <div className="contact-field">
+              <label htmlFor="contact-mobile">
+                PHONE NUMBER <span>*</span>
+              </label>
+
+              <div className="contact-phone-wrapper">
+                <div className="contact-country">
+                  <span className="india-flag" aria-label="India">
+                    🇮🇳
+                  </span>
+                </div>
 
                 <input
                   id="contact-mobile"
@@ -198,106 +261,90 @@ export default function ContactModal({ isOpen, onClose }) {
                   type="tel"
                   value={form.mobile}
                   onChange={handleChange}
-                  placeholder="Enter mobile number"
-                  autoComplete="tel"
-                  maxLength={20}
-                  pattern="[+()0-9 .-]{7,20}"
-                  required
-                />
-              </div>
-
-              <div className="contact-field contact-field-full">
-                <label htmlFor="contact-email">Email address *</label>
-
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  maxLength={190}
-                  required
-                />
-              </div>
-
-              <fieldset className="contact-field contact-field-full contact-property">
-                <legend>What is the size of the property? *</legend>
-
-                <div className="contact-radio-options">
-                  {propertySizes.map((size) => (
-                    <label className="contact-radio-option" key={size}>
-                      <input
-                        type="radio"
-                        name="propertySize"
-                        value={size}
-                        checked={form.propertySize === size}
-                        onChange={handleChange}
-                        required
-                      />
-
-                      <span>{size}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="contact-field contact-field-full">
-                <label htmlFor="contact-start">
-                  When do you want this work to start? *
-                </label>
-
-                <select
-                  id="contact-start"
-                  name="startTime"
-                  value={form.startTime}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="" disabled>
-                    Select your preferred timeline
-                  </option>
-
-                  {startOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="contact-field contact-field-full">
-                <label htmlFor="contact-description">
-                  Project description *
-                </label>
-
-                <textarea
-                  id="contact-description"
-                  name="description"
-                  value={form.description}
-                  onChange={handleChange}
-                  placeholder="Tell us about your location, design preferences and requirements..."
-                  rows={4}
-                  maxLength={3000}
+                  placeholder="Enter phone number"
+                  autoComplete="tel-national"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
+                  title="Enter a valid 10-digit Indian mobile number"
                   required
                 />
               </div>
             </div>
 
+            {/* Project Location */}
+            <div className="contact-field">
+              <label htmlFor="contact-location">
+                PROJECT LOCATION <span>*</span>
+              </label>
+
+              <div className="contact-input-wrapper">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10 C20 16 12 23 12 23 S4 16 4 10 A8 8 0 1 1 20 10Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+
+                <input
+                  id="contact-location"
+                  name="location"
+                  type="text"
+                  value={form.location}
+                  onChange={handleChange}
+                  placeholder="Enter your project location"
+                  autoComplete="address-level2"
+                  maxLength={200}
+                  required
+                />
+              </div>
+            </div>
+
+            {/* Property Size */}
+
+            {/* Property Size */}
+            <fieldset className="contact-property">
+              <legend>
+                WHAT IS THE SIZE OF THE PROPERTY? <span>*</span>
+              </legend>
+
+              <div className="contact-radio-options">
+                {[
+                  "2 BHK",
+                  "3 BHK",
+                  "4 BHK",
+                  "5+ BHK/Villa/Penthouse",
+                  "Other",
+                ].map((size) => (
+                  <label
+                    className={`contact-radio-option ${
+                      form.propertySize === size ? "selected" : ""
+                    }`}
+                    key={size}
+                  >
+                    <input
+                      type="radio"
+                      name="propertySize"
+                      value={size}
+                      checked={form.propertySize === size}
+                      onChange={handleChange}
+                      required
+                    />
+
+                    <span className="custom-radio"></span>
+                    <span className="radio-label">{size}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            {/* Submit */}
             <button
               type="submit"
               className="contact-submit-btn"
               disabled={loading}
             >
-              {loading ? "Sending..." : "Submit Enquiry"}
-
-              {!loading && <span aria-hidden="true">↗</span>}
+              <span className="estimate-icon">▣</span>
+              <span className="estimate-divider"></span>
+              <span>{loading ? "SENDING..." : "GET FREE ESTIMATE"}</span>
             </button>
-
-            <p className="contact-form-note">
-              Your details will be used to respond to your enquiry.
-            </p>
           </form>
         )}
 
@@ -307,7 +354,7 @@ export default function ContactModal({ isOpen, onClose }) {
             className="contact-submit-btn"
             onClick={handleClose}
           >
-            Close
+            CLOSE
           </button>
         )}
       </section>

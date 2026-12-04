@@ -8,12 +8,12 @@
     --service-ink: #1d1c1a;
     --service-muted: #6f685e;
     --service-gold: #aa8d6f;
-    --service-accent: #8a3333;
+    --service-accent: #022e10;
     --service-radius: 22px;
     --service-ease: cubic-bezier(.22, 1, .36, 1);
 
     width: 100%;
-    padding: 85px 6% 100px;
+    padding: 110px 6% 100px;
     background: var(--service-bg);
     color: var(--service-ink);
     overflow: hidden;
@@ -269,7 +269,7 @@
 
 @media (max-width: 768px) {
     .services-page {
-        padding: 65px 6% 75px;
+        padding: 110px 6% 75px;
     }
 
     .services-header {

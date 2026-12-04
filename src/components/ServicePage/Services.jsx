@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Services.css";
+import { service } from "../../data/siteData";
 
 /*
   Static service data for now.
@@ -87,7 +88,6 @@ const servicesData = [
 
 function ServiceItem({ service, index, onContactClick }) {
   const reverse = index % 2 === 1;
-
   return (
     <article className={`service-item ${reverse ? "reverse" : ""}`}>
       <div className="service-image">
@@ -98,14 +98,14 @@ function ServiceItem({ service, index, onContactClick }) {
       </div>
 
       <div className="service-content">
-        <span className="service-category">{service.category}</span>
+        <span className="service-category">{service.title}</span>
 
-        <h2>{service.title}</h2>
+        <h2>{service.heading}</h2>
 
         <p className="service-description">{service.description}</p>
 
         <ul className="service-features">
-          {service.features.map((feature, featureIndex) => (
+          {service.points.map((feature, featureIndex) => (
             <li key={featureIndex}>
               <span className="feature-check">✓</span>
               {feature}
@@ -132,20 +132,20 @@ export default function Services({ onContactClick }) {
         <span className="services-eyebrow">Our Services</span>
 
         <h1>
-          Thoughtfully Designed Spaces,
+          Complete Interior Solutions,
           <br />
-          Beautifully Lived In.
+          Tailored for Your Perfect Space.
         </h1>
 
-        <p>
+        {/* <p>
           From modern homes to inspiring workspaces, we bring your vision to
           life through thoughtful design, quality craftsmanship and attention to
           every detail.
-        </p>
+        </p> */}
       </section>
 
       <section className="services-list">
-        {servicesData.map((service, index) => (
+        {service.map((service, index) => (
           <ServiceItem
             key={service.id}
             service={service}

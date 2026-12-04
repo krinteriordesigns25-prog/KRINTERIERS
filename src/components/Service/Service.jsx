@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Reveal } from "../Motion";
-import { services } from "../../data/siteData";
+import { service, services } from "../../data/siteData";
 function Title({ eyebrow, title, description }) {
   return (
     <Reveal className="section-heading ">
@@ -16,11 +16,11 @@ function Service() {
       <div className="container">
         <Title
           title="OUR SERVICES"
-          eyebrow="Thoughtful Design for Every Space"
-          description="From a single room to a complete renovation, we help you make every corner count."
+          eyebrow="Complete Interior Solutions"
+          description="Tailored for Your Perfect Space."
         />
         <div className="row g-3">
-          {services.map((s, i) => (
+          {service.map((s, i) => (
             <Reveal
               className="col-md-6 col-lg-4 service-main"
               delay={i * 10}
@@ -35,7 +35,7 @@ function Service() {
                     <i className={`bi ${s.icon}`} />
                   </span>
                   <h3>{s.title}</h3>
-                  <p>{s.description}</p>
+                  <p>{s.heading || s.description}</p>
                   {/* <a href="#contact">
                     Explore service <i className="bi bi-arrow-right" />
                   </a> */}
