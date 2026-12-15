@@ -12,8 +12,8 @@ export const navigation = [
     label: "Works",
     href: "/work",
   },
-  { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
+  { label: "Contact", href: "#footer" },
   { label: "FAQ", href: "#faq" },
   { label: "Review", href: "#review" },
 ];

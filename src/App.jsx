@@ -715,10 +715,10 @@ export default function App() {
             path="/service"
             element={<Services onContactClick={onContactClick} />}
           />
-          <Route
+          {/* <Route
             path="/blog"
             element={<BlobPage onContactClick={onContactClick} />}
-          />
+          /> */}
           <Route
             path="/about"
             element={<AboutUs onContactClick={onContactClick} />}

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { content } from "../../assets/data/content";
 import "./Footer.css";
 import FloatingSocial from "../FloatingSocial/FloatingSocial";
-import FooterSocial from "./FooterSocial";
+import FooterSocial, { SOCIAL_LINKS } from "./FooterSocial";
 import { service } from "../../data/siteData";
 // import { useServices } from "../hooks/useServices";
 // import { content } from "../data/content";
@@ -112,7 +112,7 @@ export default function Footer() {
   ];
   const f = content.footer;
   return (
-    <footer className="footer">
+    <footer className="footer" id="footer">
       <div className="container foot-grid">
         <div>
           <small>Based in</small>
@@ -126,16 +126,25 @@ export default function Footer() {
         <div>
           <small>Services</small>
           {service.map((s) => (
-            <Link key={s.id} to={`/services/${s.slug}`}>
+            <Link key={s.id} to={`/service`}>
               {s.title}
             </Link>
           ))}
         </div>
         <div>
           <small>Follow</small>
-          <a href="https://x.com">X.com</a>
-          <a href="https://instagram.com">Instagram</a>
-          <a href="https://linkedin.com">LinkedIn</a>
+          {SOCIAL_LINKS.map(({ name, icon: Icon, url }) => (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              title={name}
+            >
+              {name}
+            </a>
+          ))}
         </div>
       </div>
       <div className="wordmark" aria-hidden="true">
@@ -144,8 +153,6 @@ export default function Footer() {
 
       <footer className="site-footer">
         <div className="footer-content">
-          <p>{/* © 2026 Dezprox. All rights reserved. */}</p>
-
           <FooterSocial variant="footer" />
         </div>
       </footer>

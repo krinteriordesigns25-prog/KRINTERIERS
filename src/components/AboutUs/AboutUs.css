@@ -26,7 +26,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .kr-about a {
@@ -274,8 +274,8 @@
 .founder-image {
     height: 540px;
     overflow: hidden;
-    border-radius: var(--r);
-    background: var(--surface);
+    /* border-radius: var(--r);
+    background: #fefdfe !important; */
 }
 
 .founder-copy h3 {

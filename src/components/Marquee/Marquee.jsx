@@ -60,8 +60,9 @@ const benefits = [
 ];
 
 export default function Marquee({ logo = "/images/kr-logo.png" }) {
-  const title = "Why Choose Us?";
-  const subtitle = "Your KRINTERIERS is our priority.";
+  const title = "The KR Difference";
+  const subtitle =
+    "Thoughtfully designed spaces that reflect your lifestyle and vision.";
 
   // Duplicate the list for continuous scrolling.
   const repeatedBenefits = [

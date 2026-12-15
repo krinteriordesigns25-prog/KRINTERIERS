@@ -147,9 +147,10 @@ export const content = {
     text: "Tell us what you’re looking for and our team will help you find the right piece, material, and finish for your space.",
   },
   footer: {
-    address: "476 Della Street, New York City",
-    phone: "(761) 999 8576",
-    email: "hello@KR Interior.com",
+    address:
+      "7th st, Venkateshwara Nagar, Perungudi, Chennai, Tamil Nadu 600096",
+    phone: "+91 72004 87896",
+    email: "krinteriordesigns25@gmail.com",
   },
   blbo: [
     {

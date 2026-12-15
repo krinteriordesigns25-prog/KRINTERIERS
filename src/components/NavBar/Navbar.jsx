@@ -93,9 +93,9 @@ export default function Navbar() {
           <Link to={"/about"} className="nl">
             About Us
           </Link>
-          <Link to={"/blob"} className="nl">
+          {/* <Link to={"/blob"} className="nl">
             Blog
-          </Link>
+          </Link> */}
         </nav>
 
         <Link className="btn btn-dark nav-cta" to="/#contact">
@@ -186,9 +186,9 @@ export default function Navbar() {
             <Link to={"/about"} className="nl">
               About Us
             </Link>
-            <Link to={"/blob"} className="nl">
+            {/* <Link to={"/blob"} className="nl">
               Blog
-            </Link>
+            </Link> */}
             <Link to="/#contact">Get it now</Link>
           </motion.div>
         )}

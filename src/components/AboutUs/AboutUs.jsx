@@ -2,8 +2,10 @@ import React, { useEffect } from "react";
 import "./AboutUs.css";
 
 const content = {
-  founder: "Founder Name",
-  role: "Founder & Principal Designer",
+  founder: "Kirubanantham",
+  cofounder: "Balaji",
+  role: "Founder | KR Interior and Designs",
+  cofounderrole: "Co-Founder | KR Interior and Designs",
   story:
     "At KR Interior Designs, we believe every space has a story waiting to unfold. Our approach combines thoughtful planning, timeless aesthetics, and functional design to create interiors that feel personal and meaningful.",
   vision:
@@ -114,7 +116,7 @@ export default function AboutUs({ onContactClick }) {
       <section className="about-section founder-section">
         <div className="founder-image about-reveal">
           <img
-            src="/images/founder.jpg"
+            src="https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/Kirubanantham.png"
             alt="Founder of KR Interior Designs"
             loading="lazy"
           />
@@ -130,13 +132,16 @@ export default function AboutUs({ onContactClick }) {
           <h3>{content.founder}</h3>
           <span className="founder-role">{content.role}</span>
           <p>
-            With a passion for beautiful, functional spaces, our founder brings
-            together creativity, attention to detail, and a deep understanding
-            of how people experience their surroundings.
+            With over 11 years of experience in interior production and factory
+            management, Kirubanantham brings strong technical expertise and
+            practical industry knowledge to KR Interior and Designs.
           </p>
           <p>
-            Every project is an opportunity to listen, collaborate, and create a
-            space that feels uniquely yours.
+            His experience spans factory operations, material processing,
+            production planning, and on-site execution. With a deep
+            understanding of how interior designs translate into finished
+            spaces, he focuses on maintaining quality, precision, and efficiency
+            at every stage of a project.
           </p>
         </div>
       </section>
@@ -150,21 +155,24 @@ export default function AboutUs({ onContactClick }) {
             <br />
             <em>behind the spaces.</em>
           </h2>
-          <h3>{content.founder}</h3>
-          <span className="founder-role">{content.role}</span>
+          <h3>{content.cofounder}</h3>
+          <span className="founder-role">{content.cofounderrole}</span>
           <p>
-            With a passion for beautiful, functional spaces, our founder brings
-            together creativity, attention to detail, and a deep understanding
-            of how people experience their surroundings.
+            With 5 years of experience in interior execution and customer
+            relationship management, Balaji plays a key role in bridging
+            production, site execution, and client coordination at KR Interior
+            and Designs.
           </p>
           <p>
-            Every project is an opportunity to listen, collaborate, and create a
-            space that feels uniquely yours.
+            He oversees project execution, production coordination, and ensures
+            smooth communication with clients throughout the project. With a
+            client-focused approach and a strong execution mindset, he ensures
+            timely delivery, quality, and a seamless overall experience.
           </p>
         </div>
         <div className="founder-image about-reveal">
           <img
-            src="/images/founder.jpg"
+            src="https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/Balaji.png"
             alt="Founder of KR Interior Designs"
             loading="lazy"
           />
@@ -186,7 +194,8 @@ export default function AboutUs({ onContactClick }) {
 
         <div className="video-frame about-reveal">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${content.videoId}`}
+            // src={`https://www.youtube-nocookie.com/embed/${content.videoId}`}
+            src="https://www.youtube.com/embed?listType=user_uploads&list=krinteriordesigns"
             title="KR Interior Designs project showcase"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

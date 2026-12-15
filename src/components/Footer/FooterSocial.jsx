@@ -2,15 +2,16 @@ import React from "react";
 import {
   FaGoogle,
   FaInstagram,
-  FaLinkedin,
   FaWhatsapp,
   FaYoutube,
+  FaFacebook,
+  FaPinterest,
 } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+
 import "./FooterSocial.css";
 import { SOCIAL_LINKS_URL } from "../../assets/data/socialLink";
 
-const SOCIAL_LINKS = [
+export const SOCIAL_LINKS = [
   {
     name: "Instagram",
     icon: FaInstagram,
@@ -30,6 +31,16 @@ const SOCIAL_LINKS = [
     name: "WhatsApp",
     icon: FaWhatsapp,
     url: SOCIAL_LINKS_URL.whatapp_url,
+  },
+  {
+    name: "Facebook",
+    icon: FaFacebook,
+    url: SOCIAL_LINKS_URL.facebook_url,
+  },
+  {
+    name: "Pinterest",
+    icon: FaPinterest,
+    url: SOCIAL_LINKS_URL.pinterest_url,
   },
 ];
 

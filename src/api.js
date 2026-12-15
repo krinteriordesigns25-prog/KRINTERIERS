@@ -283,7 +283,7 @@ export const DEMO_MENUS = [
       { label: "Kitchens", href: "#gallery" },
     ],
   },
-  { label: "Blog", href: "/blog" },
+  // { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
