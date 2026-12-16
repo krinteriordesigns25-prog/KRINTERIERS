@@ -152,7 +152,7 @@
 
 .site-navbar .submenu a:hover,
 .site-navbar .submenu a:focus-visible {
-    color: #022e10;
+    color: #003b1f;
     background: rgba(170, 141, 111, 0.12);
 }
 
@@ -272,7 +272,7 @@
 .site-navbar .more-submenu a:focus-visible {
     display: block;
 
-    color: #022e10;
+    color: #003b1f;
     background: rgba(170, 141, 111, 0.12);
 }
 
@@ -287,9 +287,9 @@
     flex-shrink: 0;
     margin-left: 8px;
     padding: 11px 18px;
-    border: 1px solid var(--gold, #aa8d6f);
+    border: 1px solid #003b1f;
     border-radius: 30px;
-    background: var(--gold, #aa8d6f);
+    background: #003b1f;
     color: white;
     font-size: 15px;
     font-weight: 600;
@@ -299,7 +299,7 @@
 }
 
 .site-navbar .nav-quote:hover {
-    background: #927454;
+    background: #003b1f;
     color: white;
 }
 
@@ -442,7 +442,7 @@
 
     .site-navbar .nav-link:hover,
     .site-navbar .nav-link:focus-visible {
-        color: #022e10;
+        color: #003b1f;
     }
 
     .site-navbar .submenu-toggle {

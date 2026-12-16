@@ -3,17 +3,18 @@ import "./HorizontalGallery.css";
 import Coverflow from "./Coverflow";
 import AnimatedText from "../MotionNew";
 import { getPublicProjects } from "../../api";
+import Loader from "../Loader/Loader";
 
 export default function HorizontalGallery({
   services,
-  projects,
+  projects = [],
   eyebrow = "WHAT WE DO",
   title = "Our Works",
   autoplay = 3600,
 }) {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  console.log("projects", projects);
+
   useEffect(() => {
     const element = sectionRef.current;
     if (!element) return;
@@ -64,7 +65,7 @@ export default function HorizontalGallery({
               text={title}
               as="h2"
               highlightWords={["Services"]}
-              highlightColor="#022e10"
+              highlightColor="#003b1f"
               className="hg-title"
               delay={0.12}
               stagger={0.06}
@@ -72,10 +73,13 @@ export default function HorizontalGallery({
           )}
         </header>
       )}
-
-      <div className="hg-gallery">
-        <Coverflow items={projects} autoplay={autoplay} />
-      </div>
+      {projects?.length === 0 ? (
+        <Loader />
+      ) : (
+        <div className="hg-gallery">
+          <Coverflow items={projects} autoplay={autoplay} />
+        </div>
+      )}
     </section>
   );
 }

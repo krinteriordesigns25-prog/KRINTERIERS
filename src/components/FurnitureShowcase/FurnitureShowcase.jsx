@@ -14,40 +14,40 @@ const photo = (id) =>
 
 const DEFAULT_ITEMS = [
   {
-    variant: "overlay",
+    variant: "photo",
     src: "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/Kitchen.png",
     fallback: photo("photo-1616486338812-3dadae4b4ace"),
     alt: "kitchen",
     text: "kitchen",
-    bg: "#a3a7a9",
+    bg: "#ffff ",
   },
   {
     variant: "photo",
     src: "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/LivingRoom.png",
     fallback: photo("photo-1600607687939-ce8a6c25118c"),
     alt: "livingroom",
-    bg: "#010101",
+    bg: "#ffff ",
   },
   {
     variant: "photo",
     src: "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/Bedroom.png",
     fallback: photo("photo-1600210492486-724fe5c67fb0"),
     alt: "bedroom",
-    bg: "#b9b8b3",
+    bg: "#ffff ",
   },
   {
     variant: "photo",
     src: "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/Foyer.png",
     fallback: photo("photo-1600607687920-4e2a09cf159d"),
     alt: "foyer",
-    bg: "#1d2a33",
+    bg: " #ffff ",
   },
   {
     variant: "photo",
     src: "https://br-curly-dew-bdnv07fz.storage.c-8.us-east-2.aws.neon.tech/fixedimage/DiningRoom.png",
     fallback: photo("photo-1600607687920-4e2a09cf159d"),
     alt: "diningroom",
-    bg: "#1d2a33",
+    bg: "#ffff ",
   },
   {
     variant: "cutout",

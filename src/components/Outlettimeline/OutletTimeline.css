@@ -4,7 +4,7 @@
 .tl {
   --tl-ink: #1c1c1c;
   --tl-muted: #6b6762;
-  --tl-accent: #022E10;
+  --tl-accent: #003b1f;
   --tl-line: #dcdad7;
   --tl-bg: #f7f6f4;
   --tl-top: 110px;
@@ -273,11 +273,11 @@
 
 @keyframes tlPulse {
   0% {
-    box-shadow: 0 0 0 0 #022E1055;
+    box-shadow: 0 0 0 0 #003b1f55;
   }
 
   100% {
-    box-shadow: 0 0 0 14px #022E1000;
+    box-shadow: 0 0 0 14px #003b1f00;
   }
 }
 

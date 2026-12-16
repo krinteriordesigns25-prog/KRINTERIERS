@@ -99,8 +99,8 @@ export default function Navbar() {
         </nav>
 
         <Link className="btn btn-dark nav-cta" to="/#contact">
-          <span className="" data-text="Get it now">
-            Get it now
+          <span className="" data-text="Get free estimate">
+            Get free estimate
           </span>
         </Link>
         <button
@@ -189,7 +189,7 @@ export default function Navbar() {
             {/* <Link to={"/blob"} className="nl">
               Blog
             </Link> */}
-            <Link to="/#contact">Get it now</Link>
+            <Link to="/#contact">Get free estimate</Link>
           </motion.div>
         )}
       </AnimatePresence>

@@ -4,6 +4,7 @@ import "./DesignGallery.css";
 import { getPublicDesignCategories } from "../../api";
 import { defaultCategories } from "../../assets/data/defaultCategories";
 import { useLocation } from "react-router-dom";
+import Loader from "../Loader/Loader";
 
 // =====================================================
 // DATA HELPERS
@@ -455,6 +456,10 @@ export default function DesignGallery({
     return (
       <div className="design-gallery-page">
         <div className="dg-empty">
+          <Loader
+            text="We are working on adding beautiful designs."
+            fullScreen
+          />
           <h3>No designs available</h3>
           <p>We are working on adding beautiful designs.</p>
         </div>

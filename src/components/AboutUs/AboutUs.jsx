@@ -9,9 +9,9 @@ const content = {
   story:
     "At KR Interior Designs, we believe every space has a story waiting to unfold. Our approach combines thoughtful planning, timeless aesthetics, and functional design to create interiors that feel personal and meaningful.",
   vision:
-    "To create inspiring, timeless spaces that bring beauty, comfort, and purpose into everyday living.",
+    "To shape beautiful, timeless environments that inspire meaningful living, embrace individuality, and bring lasting comfort to every space.",
   mission:
-    "To understand every client's needs and transform their vision into thoughtfully designed, functional, and beautiful interiors.",
+    "To transform ideas into exceptional interiors through thoughtful planning, creative design, and attention to every detail, making each space uniquely yours.",
   videoId: "YOUR_YOUTUBE_VIDEO_ID",
 };
 
@@ -42,17 +42,17 @@ export default function AboutUs({ onContactClick }) {
       <section className="about-hero">
         <div className="hero-overlay" />
         <div className="hero-content about-reveal">
-          <span className="eyebrow">THE ART OF THOUGHTFUL LIVING</span>
+          <span className="eyebrow">THE BEAUTY OF INSPIRED SPACES</span>
           <h1>
-            Designed with purpose.
+            Designed with elegance.
             <br />
-            <em>Created with feeling.</em>
+            <em>Crafted with purpose.</em>
           </h1>
           <p>
-            We create meaningful interiors that reflect your personality,
-            elevate everyday living, and stand the test of time.
+            We transform spaces into timeless interiors that blend personal
+            style, thoughtful details, and everyday comfort.
           </p>
-          <a href="#our-story" className="about-button">
+          <a className="about-button" onClick={() => onContactClick()}>
             Discover Our Story <span>↗</span>
           </a>
         </div>
@@ -60,7 +60,7 @@ export default function AboutUs({ onContactClick }) {
       </section>
 
       {/* Our Story */}
-      <section id="our-story" className="about-section story-section">
+      {/* <section id="our-story" className="about-section story-section">
         <div className="about-image story-image about-reveal">
           <img
             src="/images/our-story.jpg"
@@ -85,12 +85,12 @@ export default function AboutUs({ onContactClick }) {
           </p>
           <div className="signature">KR Interior Designs</div>
         </div>
-      </section>
+      </section> */}
 
       {/* Vision & Mission */}
       <section className="values-section">
         <div className="values-heading about-reveal">
-          <span className="eyebrow">02 — WHAT GUIDES US</span>
+          <span className="eyebrow">01 — WHAT GUIDES US</span>
           <h2>Rooted in purpose.</h2>
           <p>Every detail begins with a meaningful intention.</p>
         </div>
@@ -98,15 +98,20 @@ export default function AboutUs({ onContactClick }) {
         <div className="values-grid">
           <article className="value-card about-reveal">
             <span className="value-number">01</span>
-            <span className="value-symbol">✳</span>
-            <h3>Our Vision</h3>
+
+            <h3>
+              {" "}
+              <span className="value-symbol">✳</span> Our Vision
+            </h3>
             <p>{content.vision}</p>
           </article>
 
           <article className="value-card value-card-dark about-reveal">
             <span className="value-number">02</span>
-            <span className="value-symbol">✳</span>
-            <h3>Our Mission</h3>
+
+            <h3>
+              <span className="value-symbol">✳</span> Our Mission
+            </h3>
             <p>{content.mission}</p>
           </article>
         </div>
@@ -123,7 +128,7 @@ export default function AboutUs({ onContactClick }) {
         </div>
 
         <div className="about-copy founder-copy about-reveal">
-          <span className="eyebrow">03 — THE PERSON BEHIND THE VISION</span>
+          <span className="eyebrow">02 — THE PERSON BEHIND THE VISION</span>
           <h2>
             Meet the mind
             <br />
@@ -149,7 +154,7 @@ export default function AboutUs({ onContactClick }) {
       {/*CO Founder */}
       <section className="about-section founder-section">
         <div className="about-copy founder-copy about-reveal">
-          <span className="eyebrow">04 — THE PERSON BEHIND THE VISION</span>
+          <span className="eyebrow">03 — THE PERSON BEHIND THE VISION</span>
           <h2>
             Meet the mind
             <br />
@@ -182,7 +187,7 @@ export default function AboutUs({ onContactClick }) {
       {/* YouTube */}
       <section className="motion-section">
         <div className="motion-heading about-reveal">
-          <span className="eyebrow">04 — A CLOSER LOOK</span>
+          <span className="eyebrow">05 — A CLOSER LOOK</span>
           <h2>
             Our work, <em>in motion.</em>
           </h2>
@@ -194,8 +199,7 @@ export default function AboutUs({ onContactClick }) {
 
         <div className="video-frame about-reveal">
           <iframe
-            // src={`https://www.youtube-nocookie.com/embed/${content.videoId}`}
-            src="https://www.youtube.com/embed?listType=user_uploads&list=krinteriordesigns"
+            src="https://www.youtube.com/embed/wqfdNqw2x6s"
             title="KR Interior Designs project showcase"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -207,7 +211,7 @@ export default function AboutUs({ onContactClick }) {
 
       {/* Contact CTA */}
       <section className="about-cta about-reveal">
-        <span className="eyebrow">05 — LET'S CREATE SOMETHING BEAUTIFUL</span>
+        <span className="eyebrow">06 — LET'S CREATE SOMETHING BEAUTIFUL</span>
         <h2>
           Your space.
           <br />

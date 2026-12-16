@@ -2,7 +2,7 @@
 .ab {
   --ab-ink: #151515;
   --ab-muted: #6b6762;
-  --ab-accent: #022e10;
+  --ab-accent: #003b1f;
   /* burgundy accent */
   --ab-warm: #c1642c;
   /* orange highlight */
@@ -36,7 +36,7 @@
 }
 
 .ab h2 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: inherit;
   font-weight: 500;
 }
 
@@ -62,7 +62,7 @@
 .ab-btn:hover {
   background: var(--ab-accent);
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px #022e1040;
+  box-shadow: 0 14px 30px #003b1f40;
   color: #fff;
 }
 
@@ -136,7 +136,7 @@
   max-width: 760px;
   overflow: hidden;
   padding-bottom: 0.08em;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: clamp(34px, 5.6vw, 70px);
   line-height: 1.08;

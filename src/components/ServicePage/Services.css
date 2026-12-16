@@ -8,7 +8,7 @@
     --service-ink: #1d1c1a;
     --service-muted: #6f685e;
     --service-gold: #aa8d6f;
-    --service-accent: #022e10;
+    --service-accent: #003b1f;
     --service-radius: 22px;
     --service-ease: cubic-bezier(.22, 1, .36, 1);
 
@@ -189,7 +189,7 @@
 }
 
 .feature-check {
-    color: var(--service-gold);
+    color: var(--service-accent);
     font-size: 14px;
     font-weight: 700;
 }
@@ -218,8 +218,8 @@
 }
 
 .service-button:hover {
-    border-color: var(--service-gold);
-    background: var(--service-gold);
+    border-color: var(--service-accent);
+    background: var(--service-accent);
     color: #fff;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .services-contact>span {
-    color: var(--service-gold);
+    color: var(--service-accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;

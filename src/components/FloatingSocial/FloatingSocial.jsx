@@ -12,25 +12,26 @@ const SOCIAL_LINKS = [
     color: "#25D366",
     borderRadius: "50% 0 0 0",
   },
-  // {
-  //   name: "Instagram",
-  //   icon: FaInstagram,
-  //   url: "https://www.instagram.com/YOURUSERNAME/",
-  //   color: "#E4405F",
-  // },
+  {
+    name: "Instagram",
+    icon: FaInstagram,
+    url: SOCIAL_LINKS_URL.instagram_url,
+    color: "#E4405F",
+    borderRadius: "0 0  0 50% ",
+  },
   // {
   //   name: "YouTube",
   //   icon: FaYoutube,
   //   url: "https://www.youtube.com/@YOURCHANNEL",
   //   color: "#FF0000",
   // },
-  {
-    name: "Gmail",
-    icon: FaGoogle,
-    url: SOCIAL_LINKS_URL.gmail_url,
-    color: "#EA4335",
-    borderRadius: "0 0  0 50% ",
-  },
+  // {
+  //   name: "Gmail",
+  //   icon: FaGoogle,
+  //   url: SOCIAL_LINKS_URL.gmail_url,
+  //   color: "#EA4335",
+  //   borderRadius: "0 0  0 50% ",
+  // },
 ];
 
 export default function FloatingSocial() {

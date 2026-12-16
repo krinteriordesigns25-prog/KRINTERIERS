@@ -55,7 +55,7 @@ export default function ProjectDetails() {
           </div>
 
           <button
-            className="project-cover"
+            className="project-cover box-shadow"
             onClick={() => openImage(project.coverImage)}
           >
             <img src={project.coverImage} alt={project.title} />
@@ -152,7 +152,7 @@ export default function ProjectDetails() {
               {images.length > 0 && (
                 <div className="section-visual">
                   <button
-                    className="section-main-image"
+                    className="section-main-image project-cover box-shadow"
                     onClick={() => openImage(images[0])}
                   >
                     <img src={images[0]} alt={section.title} loading="lazy" />

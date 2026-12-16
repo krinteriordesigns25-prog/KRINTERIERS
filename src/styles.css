@@ -37,6 +37,10 @@ a {
     text-decoration: none
 }
 
+.box-shadow {
+    box-shadow: 0px 0px 49px 14px rgba(0, 0, 0, 0.28) !important;
+}
+
 /* .site-navbar {
     display: flex;
     position: sticky;
@@ -180,7 +184,7 @@ a {
 }
 
 .btn-burgundy:hover {
-    background: #821414;
+    background: #003b1f;
     color: white
 }
 
@@ -192,7 +196,7 @@ a {
 }
 
 .btn-gold:hover {
-    background: #927454;
+    background: #003b1f;
     color: white
 }
 
@@ -211,6 +215,7 @@ a {
     min-height: 100vh;
     display: flex;
     align-items: center;
+    justify-content: center;
     position: relative;
     color: white;
     background-position: center;
@@ -276,7 +281,7 @@ a {
     height: 38px;
     border: 0;
     border-radius: 50%;
-    background: #ffffffb8;
+    background: #003b1f;
     color: var(--burgundy)
 }
 
@@ -446,7 +451,7 @@ a {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #022e10;
+    background: #003b1f;
     color: white;
     margin-top: -18px;
     /* margin-bottom: 13px; */
@@ -457,7 +462,7 @@ a {
 .service-card h3 {
     font-size: 19px;
     margin-bottom: 8px;
-    color: #022e10;
+    color: #003b1f;
 }
 
 .service-card p {

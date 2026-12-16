@@ -26,7 +26,7 @@
 }
 
 .works-hero h1 span {
-    font-family: Georgia, serif;
+    font-family: inherit;
     font-style: italic;
     color: var(--gold, #AA8D6F);
 }
@@ -71,19 +71,19 @@
 
 .filter-buttons button {
     padding: 11px 23px;
-    border: 1px solid #cfc5b7;
+    border: 1px solid #003b1f;
     background: transparent;
     border-radius: 30px;
-    color: var(--ink);
+    color: #003b1f;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .filter-buttons button.active,
 .filter-buttons button:hover {
-    background: var(--ink, #1d1c1a);
+    background: #003b1f;
     color: white;
-    border-color: var(--ink, #b49048);
+    border-color: #003b1f;
 }
 
 .works-grid {

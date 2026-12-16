@@ -2,42 +2,44 @@ import React, { useEffect, useState } from "react";
 import { Marquee, SplitText } from "../MotionNew";
 import "./Reviews.css";
 import { getPublicReviews } from "../../api";
+import Loader from "../Loader/Loader";
 
 const defaultReviews = {
   title: "Loved by the people who sit in them",
   text: "From everyday comfort to timeless design, our pieces are made to become part of your home.",
-  items: [
-    [
-      "Sophia Bennett",
-      "Marketing Lead",
-      "The piece looks incredible in our living room and is surprisingly comfortable. The quality feels premium without being overdone.",
-      5,
-    ],
-    [
-      "Ava Mitchell",
-      "Operations Manager",
-      "Simple, comfortable, and beautifully made. It fits perfectly around our dining table.",
-      5,
-    ],
-    [
-      "Noah Foster",
-      "Sales Manager",
-      "Delivery was smooth and the finish is exactly what we hoped for.",
-      5,
-    ],
-    [
-      "Alex Carter",
-      "Product Manager",
-      "Easily the most considered furniture we have bought.",
-      5,
-    ],
-    [
-      "James Parker",
-      "IT Specialist",
-      "Solid, calm, and well made. We get compliments all the time.",
-      5,
-    ],
-  ],
+  items: [],
+  // items: [
+  //   [
+  //     "Sophia Bennett",
+  //     "Marketing Lead",
+  //     "The piece looks incredible in our living room and is surprisingly comfortable. The quality feels premium without being overdone.",
+  //     5,
+  //   ],
+  //   [
+  //     "Ava Mitchell",
+  //     "Operations Manager",
+  //     "Simple, comfortable, and beautifully made. It fits perfectly around our dining table.",
+  //     5,
+  //   ],
+  //   [
+  //     "Noah Foster",
+  //     "Sales Manager",
+  //     "Delivery was smooth and the finish is exactly what we hoped for.",
+  //     5,
+  //   ],
+  //   [
+  //     "Alex Carter",
+  //     "Product Manager",
+  //     "Easily the most considered furniture we have bought.",
+  //     5,
+  //   ],
+  //   [
+  //     "James Parker",
+  //     "IT Specialist",
+  //     "Solid, calm, and well made. We get compliments all the time.",
+  //     5,
+  //   ],
+  // ],
 };
 
 export function Reviews({ id }) {
@@ -131,6 +133,7 @@ export function Reviews({ id }) {
         </div>
       </div>
 
+      {reviews.items.length === 0 && <Loader size="large" />}
       <div className="reviews-marquee reviews-marquee-top">
         <Marquee speed={45}>
           {reviews.items.map((r, i) => (

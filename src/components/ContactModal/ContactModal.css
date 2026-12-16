@@ -383,7 +383,7 @@
     top: 0px;
     left: 0px;
     border-radius: 50%;
-    background: #444;
+    /* background: #444; */
 }
 
 /* Hover Effect */
@@ -407,7 +407,7 @@
     width: 100%;
     /* min-height: 77px; */
     margin-top: 10px;
-    /* padding: 12px 20px; */
+    padding: 12px 20px;
     display: flex;
     justify-content: center;
     align-items: center;

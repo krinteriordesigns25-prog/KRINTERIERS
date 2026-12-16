@@ -9,10 +9,10 @@ export const navigation = [
     href: "/service",
   },
   {
-    label: "Works",
+    label: "Our Works",
     href: "/work",
   },
-  { label: "About Us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "#footer" },
   { label: "FAQ", href: "#faq" },
   { label: "Review", href: "#review" },

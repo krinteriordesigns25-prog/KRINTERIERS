@@ -311,7 +311,7 @@ export default function AboutPage({
           <p className="ab-eyebrow ab-eyebrow-light">LET’S TALK</p>
           <h2>Ready to start your project?</h2>
           <a className="ab-btn ab-btn-light" href={ctaHref}>
-            Get it now <span aria-hidden="true">→</span>
+            Get free estimate <span aria-hidden="true">→</span>
           </a>
         </Reveal>
       </section>

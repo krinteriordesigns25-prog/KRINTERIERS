@@ -92,10 +92,10 @@ export default function Navbar({ onContactClick, design }) {
       })),
   ];
 
-  // Desktop: first 5 menus and remaining menus in More.
+  // Desktop: first 4 menus and remaining menus in More.
   // Mobile/tablet: display all menus normally.
-  const visibleItems = isDesktop ? items.slice(0, 5) : items;
-  const moreItems = isDesktop ? items.slice(5) : [];
+  const visibleItems = isDesktop ? items.slice(0, 4) : items;
+  const moreItems = isDesktop ? items.slice(4) : [];
 
   const toggleSubmenu = (key) => {
     setOpenSubmenu((current) => (current === key ? null : key));
@@ -285,7 +285,7 @@ export default function Navbar({ onContactClick, design }) {
               onContactClick();
             }}
           >
-            Get it now
+            Get free estimate
           </a>
         </div>
         <a
@@ -295,7 +295,7 @@ export default function Navbar({ onContactClick, design }) {
             onContactClick();
           }}
         >
-          Get it now
+          Get free estimate
         </a>
       </div>
     </nav>

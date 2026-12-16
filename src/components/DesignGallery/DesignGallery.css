@@ -10,6 +10,7 @@
     --dg-ink: #291b17;
     --dg-muted: #77716a;
     --dg-red: #aa8d6f;
+    --dg-green: #003b1f;
     --dg-ease: cubic-bezier(.22, 1, .36, 1);
 
     width: 100%;
@@ -69,7 +70,7 @@
 .dg-hero h1 {
     margin: 0 0 10px;
     color: var(--dg-red);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 700;
     line-height: 1.12;
@@ -109,10 +110,10 @@
 .dg-tab {
     min-width: 105px;
     padding: 10px 24px;
-    border: 1px solid #d7c6b8;
+    border: 1px solid var(--dg-green);
     border-radius: 50px;
     background: transparent;
-    color: var(--dg-red);
+    color: var(--dg-green);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -120,16 +121,17 @@
 }
 
 .dg-tab:hover {
-    border-color: var(--dg-red);
-    background: #f0e2d7;
+    color: #fff;
+    border-color: var(--dg-green);
+    background: var(--dg-green);
     transform: translateY(-2px);
 }
 
 .dg-tab.active {
-    border-color: var(--dg-red);
-    background: var(--dg-red);
+    border-color: var(--dg-green);
+    background: var(--dg-green);
     color: #fff;
-    box-shadow: 0 5px 15px rgba(116, 27, 18, .15);
+    box-shadow: 0 5px 15px rgba(0, 59, 31, .15);
 }
 
 /* =====================================================
@@ -157,7 +159,7 @@
 .dg-results-heading h2 {
     margin: 0;
     color: var(--dg-ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(24px, 3vw, 34px);
 }
 
@@ -286,7 +288,7 @@
 .dg-quote-btn:hover {
     border-color: #fff;
     background: #fff;
-    color: var(--dg-red);
+    color: var(--dg-green);
 }
 
 .dg-quote-btn span {
@@ -320,7 +322,7 @@
 }
 
 .dg-image-arrow:hover {
-    background: var(--dg-red);
+    background: var(--dg-green);
 }
 
 .dg-image-prev {
@@ -368,7 +370,7 @@
 
 .dg-empty h3 {
     margin: 0 0 8px;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
 }
 
 .dg-empty p {
@@ -406,7 +408,7 @@
     padding: 15px 28px;
     border: 0;
     border-radius: 50px;
-    background: var(--dg-red);
+    background: var(--dg-green);
     color: #fff;
     font-size: 14px;
     font-weight: 700;
@@ -415,7 +417,7 @@
 }
 
 .dg-explore-btn:hover {
-    background: #4e100b;
+    background: #003b1f;
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgba(116, 27, 18, .18);
 }
@@ -442,7 +444,7 @@
 .dg-section-heading h2 {
     margin: 0 0 10px;
     color: var(--dg-ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(27px, 3vw, 38px);
 }
 
@@ -484,14 +486,14 @@
     place-items: center;
     border: 1px solid #d7c6b8;
     border-radius: 50%;
-    color: var(--dg-red);
+    color: var(--dg-green);
     font-size: 20px;
     transition: all .3s ease;
 }
 
 .dg-faq-item.open .dg-faq-icon {
-    border-color: var(--dg-red);
-    background: var(--dg-red);
+    border-color: var(--dg-green);
+    background: var(--dg-green);
     color: #fff;
 }
 
@@ -528,7 +530,7 @@
 .dg-bottom-cta h2 {
     margin: 0 0 8px;
     color: var(--dg-ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: clamp(26px, 3vw, 36px);
 }
 
@@ -549,7 +551,7 @@
     padding: 15px 24px;
     border: 0;
     border-radius: 40px;
-    background: var(--dg-red);
+    background: var(--dg-green);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -607,7 +609,7 @@
     border: 1px solid rgba(255, 255, 255, .8);
     border-radius: 50%;
     background: rgba(255, 255, 255, .88);
-    color: var(--dg-red);
+    color: var(--dg-green);
     font-size: 27px;
     line-height: 1;
     cursor: pointer;
@@ -702,8 +704,8 @@
 
 .dg-modal-info h2 {
     margin: 12px 0 10px;
-    color: var(--dg-red);
-    font-family: Georgia, "Times New Roman", serif;
+    color: var(--dg-green);
+    font-family: inherit;
     font-size: clamp(27px, 3vw, 37px);
     line-height: 1.2;
 }
@@ -713,7 +715,7 @@
     padding: 6px 13px;
     border-radius: 30px;
     background: #eee2d6;
-    color: var(--dg-red);
+    color: var(--dg-green);
     font-size: 11px;
     font-weight: 600;
 }
@@ -734,7 +736,7 @@
 .dg-modal-info h3 {
     margin: 0 0 15px;
     color: var(--dg-ink);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: 19px;
 }
 

@@ -107,7 +107,7 @@ function Title({ eyebrow, title, description }) {
 //             Explore Our Work <i className="bi bi-arrow-right ms-2" />
 //           </a>
 //           <a className="btn btn-outline-light" href="#contact">
-//             Get it now
+//             Get free estimate
 //           </a>
 //         </div>
 //       </div>
@@ -517,7 +517,7 @@ function Contact() {
 //   );
 // }
 function Home({ onContactClick }) {
-  const [projects, setProjects] = useState(gallery);
+  const [projects, setProjects] = useState([]);
   const [design, setDesign] = useState(defaultCategories);
 
   useEffect(() => {

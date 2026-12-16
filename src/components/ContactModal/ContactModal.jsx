@@ -251,7 +251,7 @@ export default function ContactModal({ isOpen, onClose }) {
               <div className="contact-phone-wrapper">
                 <div className="contact-country">
                   <span className="india-flag" aria-label="India">
-                    🇮🇳
+                    +91
                   </span>
                 </div>
 
@@ -328,7 +328,7 @@ export default function ContactModal({ isOpen, onClose }) {
                       required
                     />
 
-                    <span className="custom-radio"></span>
+                    {/* <span className="custom-radio"></span> */}
                     <span className="radio-label">{size}</span>
                   </label>
                 ))}
@@ -341,9 +341,9 @@ export default function ContactModal({ isOpen, onClose }) {
               className="contact-submit-btn"
               disabled={loading}
             >
-              <span className="estimate-icon">▣</span>
-              <span className="estimate-divider"></span>
-              <span>{loading ? "SENDING..." : "GET FREE ESTIMATE"}</span>
+              {/* <span className="estimate-icon">▣</span>
+              <span className="estimate-divider"></span> */}
+              <span>{loading ? "Sending..." : "Get free estimate"}</span>
             </button>
           </form>
         )}

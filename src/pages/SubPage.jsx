@@ -155,7 +155,7 @@ export default function SubPage() {
           <p className="eyebrow light-eyebrow">LET’S TALK</p>
           <h2>Ready to start your project?</h2>
           <a className="btn btn-gold" href="#contact">
-            Get it now <i className="bi bi-arrow-right ms-2" />
+            Get free estimate <i className="bi bi-arrow-right ms-2" />
           </a>
         </Reveal>
       </section>
