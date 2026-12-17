@@ -60,7 +60,7 @@ const benefits = [
 ];
 
 export default function Marquee({ logo = "/images/kr-logo.png" }) {
-  const title = "The KR Difference";
+  const title = "The KR Advantage ";
   const subtitle =
     "Thoughtfully designed spaces that reflect your lifestyle and vision.";
 

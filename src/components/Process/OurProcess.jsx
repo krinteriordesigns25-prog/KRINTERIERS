@@ -5,38 +5,61 @@ import { SplitText } from "../MotionNew";
 const ICONS = {
   consultation: (
     <>
-      <path d="M3 5h11a2 2 0 012 2v4a2 2 0 01-2 2H8l-3 3v-3H3a2 2 0 01-2-2V7a2 2 0 012-2z" />
-      <path d="M17 10h3a2 2 0 012 2v4a2 2 0 01-2 2h-1v3l-3-3h-3.5" />
+      {/* Chat bubbles */}
+      <path d="M3 5h10a2 2 0 012 2v6a2 2 0 01-2 2H8l-4 3v-3H3a2 2 0 01-2-2V7a2 2 0 012-2z" />
+      <path d="M11 10h9a2 2 0 012 2v5a2 2 0 01-2 2h-2v3l-4-3h-3a2 2 0 01-2-2" />
     </>
   ),
+
   measure: (
     <>
-      <path d="M3 17L17 3l4 4L7 21l-4-4z" />
-      <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+      {/* 3D Design monitor */}
+      <path d="M3 3h18v14H3z" />
+      <path d="M8 21h8M12 17v4" />
+      <path d="M12 6l4 2v5l-4 2-4-2V8l4-2z" />
+      <path d="M8 8l4 2 4-2M12 10v5" />
     </>
   ),
+
   design: (
     <>
-      <path d="M3 4h18v16H3z" />
-      <path d="M3 10h18M10 10v10" />
+      {/* Design approval checklist */}
+      <path d="M5 3h11l5 5v13H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+      <path d="M16 3v5h5" />
+      <path d="M7 11l1.5 1.5L11 10M13 12h5" />
+      <path d="M7 16l1.5 1.5L11 15M13 17h5" />
     </>
   ),
+
   material: (
     <>
-      <path d="M12 2l9 5-9 5-9-5 9-5z" />
-      <path d="M3 12l9 5 9-5M3 16.5l9 5 9-5" />
+      {/* In-house production / factory */}
+      <path d="M2 13l5-4 5 4V9l5 4V7h5v14H2z" />
+      <path d="M6 17h3v4H6zM13 17h3v4h-3z" />
+      <path d="M18 3h3l1 10h-5z" />
+      <path d="M19 3V1h2v2" />
+      <path d="M17 6h4" />
     </>
   ),
+
   execution: (
     <>
-      <path d="M12.5 4.5l7 7-3 3-7-7 3-3z" />
-      <path d="M10.5 13.5L4 20M14 3l1.5 1.5" />
+      {/* Material delivery truck */}
+      <path d="M2 7h13v11H2z" />
+      <path d="M15 11h4l4 4v3h-8z" />
+      <path d="M19 11v4h4" />
+      <circle cx="7" cy="19" r="2" />
+      <circle cx="19" cy="19" r="2" />
+      <path d="M2 11h8M2 14h6M2 17h3" />
     </>
   ),
+
   handover: (
     <>
-      <circle cx="8" cy="15" r="4" />
-      <path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2" />
+      {/* Project handover / house */}
+      <path d="M2 11L12 2l10 9" />
+      <path d="M4 9v12h16V9" />
+      <path d="M9 21v-7h6v7" />
     </>
   ),
 };
@@ -44,33 +67,33 @@ const ICONS = {
 const DEFAULT_STEPS = [
   {
     icon: "consultation",
-    title: "Consultation",
-    text: "We listen to your ideas and needs.",
+    title: "Order Confirmed",
+    text: "We confirm your order and project details.",
   },
   {
     icon: "measure",
-    title: "Site Measurement",
-    text: "Exact measurements of your space.",
+    title: "3D Design",
+    text: "We create 3D designs for your approval.",
   },
   {
     icon: "design",
-    title: "Design & Planning",
-    text: "Layouts and 3D designs for approval.",
+    title: "Design Approval",
+    text: "You approve the design and final quotation.",
   },
   {
     icon: "material",
-    title: "Material Selection",
-    text: "Choose finishes, fabrics and colours.",
+    title: "In-house Production",
+    text: "We manufacture at our own factory.",
   },
   {
     icon: "execution",
-    title: "Execution",
-    text: "Skilled crafting and installation.",
+    title: "Material Delivery",
+    text: "We deliver materials to your site on time.",
   },
   {
     icon: "handover",
-    title: "Handover",
-    text: "A final check, then your keys.",
+    title: "Project Handover",
+    text: "We complete the work and hand over your space.",
   },
 ];
 

@@ -212,7 +212,7 @@ export default function FurnitureShowcase({
               </div>
               {it.variant === "photo" && (
                 <div className="fs-alt-text">
-                  <span>{it.alt}</span>
+                  <span>{it?.alt?.toUpperCase()}</span>
                 </div>
               )}
               {it.variant === "cutout" && (
